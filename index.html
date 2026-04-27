@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla Real Madrid</title>
+</head>
+
+<body>
+    <h1>Lista jugadores Real Madrid</h1>
+
+    <button id="boton">Cargar lista jugadores</button>
+
+    <ol id="lista-jugadores"></ol>
+
+    <script>
+
+        document.getElementById("boton").addEventListener("click", cargarLista);
+
+        function cargarLista() {
+
+            document.getElementById("lista-jugadores").innerHTML = "";
+
+            fetch('./jugadores.json')
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error("No se pudo cargar el JSON");
+                    }
+                    return response.json();
+                })
+                .then(function(jugadores) {
+
+                    let lista = document.getElementById("lista-jugadores");
+
+                    // TODO dentro del THEN (como pide el enunciado)
+                    for (let i = 0; i < jugadores.length; i++) {
+
+                        let nuevoLi = document.createElement("li");
+                        nuevoLi.textContent = jugadores[i];
+                        nuevoLi.style.color = "purple";
+
+                        lista.appendChild(nuevoLi);
+                    }
+
+                })
+                .catch(function(error) {
+                    console.error("Error:", error);
+                });
+        }
+
+    </script>
+</body>
+</html>
